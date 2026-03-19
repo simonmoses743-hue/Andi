@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enenche Andrew Oche | Portfolio</title>
+    <style>
+        :root {
+            /* Mature, Professional Palette */
+            --bg-gradient: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #1e1b4b);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-primary: #f8fafc;
+            --text-g: #94a3b8;
+            --accent: #38bdf8; /* Soft Blue */
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .light-mode {
+            --bg-gradient: linear-gradient(-45deg, #f1f5f9, #e2e8f0, #cbd5e1);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #0284c7;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: moveGradient 15s ease infinite;
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: background 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- WATERMARK & FLOATING TAGS --- */
+        .glass-watermark-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            opacity: 0.08;
+        }
+
+        .glass-text {
+            font-size: 15vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 20px;
+            white-space: nowrap;
+            animation: liquidFloat 10s ease-in-out infinite;
+            backdrop-filter: blur(4px);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes liquidFloat {
+            0%, 100% { transform: translate(0, 0) rotate(-5deg) scale(1); filter: blur(2px); }
+            50% { transform: translate(20px, 40px) rotate(5deg) scale(1.05); filter: blur(8px); }
+        }
+
+        .floating-tag {
+            position: fixed;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 5;
+            animation: drift 20s linear infinite;
+        }
+
+        @keyframes drift {
+            from { transform: translateY(100vh) rotate(0deg); }
+            to { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        /* --- WHATSAPP BUTTON --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 22px;
+            background: rgba(37, 211, 102, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            z-index: 9999;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(37, 211, 102, 0.25);
+            border-color: #25D366;
+        }
+
+        /* --- NAVIGATION & LAYOUT --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        nav a { color: var(--text-primary); margin-left: 20px; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
+        
+        #theme-toggle {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero img {
+            width: 150px;
+            height: 150px;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            animation: liquidMorph 8s ease-in-out infinite;
+        }
+
+        @keyframes liquidMorph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin: 50px 0 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .grid .glass-card { text-align: center; padding: 20px; }
+
+        .grid strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="glass-watermark-bg">
+        <div class="glass-text">FUTMINNA</div>
+    </div>
+
+    <div class="floating-tag" style="left: 10%; animation-duration: 25s;">FUTMINNA</div>
+    <div class="floating-tag" style="left: 15%; animation-duration: 19s;">CPT112</div>
+    <div class="floating-tag" style="left: 80%; animation-duration: 18s; animation-delay: 3s;">FUTMINNA</div>
+    <div class="floating-tag" style="left: 85%; animation-duration: 22s; animation-delay: 2s;">CPT112</div>
+
+    <nav>
+        <button id="theme-toggle">Switch Theme</button>
+        <div>
+            <a href="index..html">Home</a>
+            <a href="#about">About</a>
+            <a href="#bio">Bio</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <img src="odk.jpg" alt="Enenche Andrew Oche">
+        <div class="glass-card" style="max-width: 600px;">
+            <h2 style="margin-top:0;">WELCOME</h2>
+            <h1 style="margin: 10px 0; color: var(--accent);">Enenche Andrew Oche</h1>
+            <p><strong>FUTMINNA Student | Computer Science</strong></p>
+            <p style="color: var(--text-secondary);">Web Developer with over 3 years of programming experience, dedicated to mastering the craft of digital creation.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 id="about" class="section-title">About Me</h1>
+        <div class="glass-card" style="text-align: center;">
+            <p>I am a student of the Federal University of Technology, Minna (FUTMINNA), residing in Abuja. I have a deep passion for coding and problem solving, with a primary focus on building modern web applications.</p>
+            <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 20px 0;">
+            <p><strong>Marital Status:</strong> Single | <strong>Hobbies:</strong> Reading, Football, Listening to songs, Programming</p>
+        </div>
+
+        <h1 id="bio" class="section-title">Bio-Data</h1>
+        <div class="grid">
+            <div class="glass-card"><strong>Date of Birth</strong>27/01/2009</div>
+            <div class="glass-card"><strong>Institution</strong>FUTMINNA</div>
+            <div class="glass-card"><strong>Course</strong>Computer Science</div>
+            <div class="glass-card"><strong>Level</strong>100 Level</div>
+            <div class="glass-card"><strong>Faculty</strong>SICT</div>
+            <div class="glass-card"><strong>Matric No</strong>2025/1/102096CT</div>
+        </div>
+
+        <h1 class="section-title">Technical Skills</h1>
+        <div class="skills-container">
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Computer Professional</span>
+        </div>
+    </div>
+
+    <a href="https://wa.me/2349154103673" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="25" alt="WhatsApp">
+        <span>Chat with me</span>
+    </a>
+
+    <footer id="contact">
+        <p>📞 09154103673</p>
+        <p>📧 enencheandrew3080@gmail.com</p>
+        <p style="margin-top: 20px; font-size: 0.8rem;">&copy; 2026 Enenche Andrew Oche | All rights reserved</p>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        btn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            btn.textContent = document.body.classList.contains('light-mode') ? '🌙 Dark Mode' : '☀️ Light Mode';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX * -0.02);
+            const moveY =(e.clientY * -0.02);
+            
+            document.body.style.backgroundPosition = `${moveX}px ${moveY}px`;
+        });
+    </script>
+</body>
+</html>
